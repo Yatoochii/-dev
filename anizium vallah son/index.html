@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="Anizium — anime keşfetme ve izleme arayüzü." />
+    <title>Anizium — 4K Anime Movie</title>
+    <link rel="preload" href="assets/3efd8.jpg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+        <section class="hero" id="home" tabindex="0" aria-label="Öne çıkan animeler">
+        <header class="site-header">
+          <a class="brand" href="#home" aria-label="Anizium ana sayfa">
+            <img src="assets/64dff.png" alt="Anizium 4K Anime Movie" />
+          </a>
+          <nav class="main-nav" aria-label="Ana menü">
+            <a href="#home">Ana Sayfa</a>
+            <a href="#anime">Animeler</a>
+            <button class="nav-link" type="button" data-open="premium">Premium</button>
+            <span class="nav-link nav-link--inactive" aria-disabled="true">Anime İstek</span>
+            <span class="nav-link nav-link--inactive" aria-disabled="true">Uygulamalar</span>
+          </nav>
+          <button class="login-open" type="button" data-open="auth" data-auth-mode="login">Giriş Yap</button>
+        </header>
+
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <button class="carousel-arrow carousel-arrow--left" type="button" aria-label="Önceki anime">‹</button>
+        <button class="carousel-arrow carousel-arrow--right" type="button" aria-label="Sonraki anime">›</button>
+        <div class="hero-copy" aria-live="polite">
+          <h1 class="hero-title">CODE GEASS</h1>
+          <div class="hero-badges" aria-label="İçerik özellikleri">
+            <img class="badge" src="assets/46854.png" alt="Dublaj" />
+            <img class="badge" src="assets/acab0.png" alt="4K" />
+            <img class="badge" src="assets/5e25c.png" alt="Altyazı" />
+          </div>
+          <p class="hero-description">Britanya İmparatorluğu'nun sömürgesi haline gelen Japonya'da yaşayan Lelouch, gizemli bir güçle tanışır ve bu güç sayesinde insanları kontrol edebilme yeteneği kazanır. Artık maskeli bir devrimci olan Zero kimliğiyle, kardeşi Nunnally için daha iyi bir dünya yaratmak amacıyla imparatorluğa karşı isyan başlatır.</p>
+          <a class="primary-button hero-detail" href="#anime">DETAY</a>
+        </div>
+      </section>
+
+      <section class="top-anime" id="anime" aria-labelledby="top-title">
+        <img class="anime-logo" src="assets/49d7b.png" alt="Anizium" />
+        <h2 id="top-title">TOP 100</h2>
+        <div class="anime-grid" id="anime-grid"></div>
+        <button class="primary-button more-button" type="button" id="more-button">DAHA FAZLA</button>
+      </section>
+    </main>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <div class="auth-card">
+        <button class="dialog-close" type="button" aria-label="Pencereyi kapat" data-close>×</button>
+        <img class="auth-logo" src="assets/64dff.png" alt="Anizium 4K Anime Movie" />
+        <h2 class="visually-hidden" id="auth-title">Anizium hesabı</h2>
+        <div class="auth-tabs" role="tablist" aria-label="Hesap işlemi">
+          <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">Giriş yap</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">Kayıt ol</button>
+        </div>
+        <form class="auth-form" id="login-form" novalidate>
+          <label>E-posta adresi<input name="email" type="email" placeholder="ornek@eposta.com" autocomplete="email" required /></label>
+          <label>Şifre<input name="password" type="password" placeholder="Şifreni gir" autocomplete="current-password" minlength="8" required /></label>
+          <button class="primary-button form-submit" type="submit">Giriş yap</button>
+          <p class="auth-switch">Henüz hesabın yok mu? <button type="button" data-auth-mode="register">Kayıt ol</button></p>
+        </form>
+        <form class="auth-form" id="register-form" hidden novalidate>
+          <label>Kullanıcı adı<input name="name" type="text" placeholder="Sana nasıl seslenelim?" autocomplete="nickname" minlength="2" required /></label>
+          <label>E-posta adresi<input name="email" type="email" placeholder="ornek@eposta.com" autocomplete="email" required /></label>
+          <label>Şifre<input name="password" type="password" placeholder="En az 8 karakter" autocomplete="new-password" minlength="8" required /></label>
+          <p class="terms-note">Kayıt olarak kullanım koşullarını ve gizlilik politikasını kabul etmiş olursun.</p>
+          <button class="primary-button form-submit" type="submit">Hesap oluştur</button>
+          <p class="auth-switch">Zaten üye misin? <button type="button" data-auth-mode="login">Giriş yap</button></p>
+        </form>
+        <p class="form-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <dialog class="premium-dialog" id="premium-dialog" aria-labelledby="premium-title">
+      <div class="premium-shell">
+        <button class="dialog-close premium-close" type="button" aria-label="Premium penceresini kapat" data-close>×</button>
+        <img class="premium-logo" src="assets/64dff.png" alt="Anizium 4K Anime Movie" />
+        <h2 class="visually-hidden" id="premium-title">Premium üyelik paketleri</h2>
+        <div class="plan-grid" role="radiogroup" aria-label="Premium paket seçimi">
+          <article class="plan-card is-selected" tabindex="0" role="radio" aria-checked="true" data-plan="Standart">
+            <span class="plan-ribbon">ÖNERİLEN</span><span class="plan-name">Standart</span><strong class="plan-price">89,99 TL</strong><span class="plan-duration">30 GÜN</span>
+            <span class="plan-features"><span>En yüksek · 4K Ultra HD video kalitesi</span><span>4 profil seçeneği</span><span>Reklamsız ve kesintisiz video</span><span>Çoklu dublaj ve altyazı seçenekleri</span><span>15 favori anime</span></span><button class="plan-continue" type="button">DEVAM ET</button>
+          </article>
+          <article class="plan-card" tabindex="0" role="radio" aria-checked="false" data-plan="3 Ay">
+            <span class="plan-name">3 Ay</span><del>269,99 TL</del><strong class="plan-price">219,99 TL</strong><span class="plan-discount">%20 İNDİRİM</span><span class="plan-duration">90 GÜN</span>
+            <span class="plan-features"><span>En yüksek · 4K Ultra HD video kalitesi</span><span>4 profil seçeneği</span><span>Reklamsız ve kesintisiz video</span><span>Çoklu dublaj ve altyazı seçenekleri</span><span>15 favori anime</span></span><button class="plan-continue" type="button">DEVAM ET</button>
+          </article>
+          <article class="plan-card" tabindex="0" role="radio" aria-checked="false" data-plan="6 Ay">
+            <span class="plan-name">6 Ay</span><del>539,99 TL</del><strong class="plan-price">379,99 TL</strong><span class="plan-discount">%30 İNDİRİM</span><span class="plan-duration">180 GÜN</span>
+            <span class="plan-features"><span>En yüksek · 4K Ultra HD video kalitesi</span><span>4 profil seçeneği</span><span>Reklamsız ve kesintisiz video</span><span>Çoklu dublaj ve altyazı seçenekleri</span><span>15 favori anime</span></span><button class="plan-continue" type="button">DEVAM ET</button>
+          </article>
+          <article class="plan-card" tabindex="0" role="radio" aria-checked="false" data-plan="Yıllık">
+            <span class="plan-name">Yıllık</span><del>1079,99 TL</del><strong class="plan-price">549,99 TL</strong><span class="plan-discount">%50 İNDİRİM</span><span class="plan-duration">365 GÜN</span>
+            <span class="plan-features"><span>En yüksek · 4K Ultra HD video kalitesi</span><span>4 profil seçeneği</span><span>Reklamsız ve kesintisiz video</span><span>Çoklu dublaj ve altyazı seçenekleri</span><span>15 favori anime</span></span><button class="plan-continue" type="button">DEVAM ET</button>
+          </article>
+          <article class="plan-card plan-card--unlimited" tabindex="0" role="radio" aria-checked="false" data-plan="Sınırsız">
+            <span class="plan-ribbon">SINIRSIZ</span><span class="plan-name">Sınırsız</span><del>3999,99 TL</del><strong class="plan-price">799,99 TL</strong><span class="plan-discount">%80 İNDİRİM</span><span class="plan-duration">ÖMÜR BOYU</span>
+            <span class="plan-features"><span>En yüksek · 4K Ultra HD video kalitesi</span><span>5 profil seçeneği</span><span>Reklamsız ve kesintisiz video</span><span>Çoklu dublaj ve altyazı seçenekleri</span><span>20 favori anime</span></span><button class="plan-continue" type="button">DEVAM ET</button>
+          </article>
+        </div>
+        <p class="plan-feedback" id="plan-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+
